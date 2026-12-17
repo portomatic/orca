@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-15' && 't5aws-xcode27' || (contains(matrix.os, '-intel') && 't5aws-no-runner' || 't5aws-linux') }}
     steps:
       - uses: actions/checkout@v6
         with:
