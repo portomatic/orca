@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-15') && 't5host-56affbb6faaf781042cd-0' || 't5host-56affbb6faaf781042cd-parked' }}"
     steps:
       - uses: actions/checkout@v6
         with:
