@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest') && 't5host-cab68f3f21e2a81abe7a-0' || 't5host-cab68f3f21e2a81abe7a-parked' }}"
     timeout-minutes: 20
     env:
       ORCA_BACKGROUND_LAUNCH: '1'
