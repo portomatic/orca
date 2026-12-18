@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15, windows-2025]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-15') && 't5host-52e404654f2e3e110b1c-shared' || 't5host-52e404654f2e3e110b00-parked' }}"
     steps:
       - uses: actions/checkout@v6
         with:
